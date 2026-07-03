@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Nirjal Basnet — Portfolio</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://unpkg.com/lucide@latest"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Source+Sans+3:wght@400;500;600&display=swap');
+
+:root {
+  --bg: #FFFFFF;
+  --bg-translucent: rgba(255,255,255,0.85);
+  --surface: #F7F8FA;
+  --text: #0B1E3D;
+  --text-secondary: #3C4657;
+  --text-muted: #6B7484;
+  --rule: #DEE2E8;
+  --rule-strong: #0B1E3D;
+  --grid: #E4E7ED;
+  --gold: #A9814B;
+}
+
+html.dark {
+  --bg: #0B1E3D;
+  --bg-translucent: rgba(11,30,61,0.85);
+  --surface: #0F2649;
+  --text: #F5F6F8;
+  --text-secondary: #C7CEDA;
+  --text-muted: #8B96AA;
+  --rule: #22355A;
+  --rule-strong: #3A4E76;
+  --grid: #1A2E52;
+  --gold: #C7A46B;
+}
+
+html { scroll-behavior: smooth; }
+body { background: var(--bg); color: var(--text); transition: background-color 300ms ease, color 300ms ease; }
+[id] { scroll-margin-top: 88px; }
+
+.font-display { font-family: 'IBM Plex Sans', sans-serif; }
+.font-mono { font-family: 'IBM Plex Mono', monospace; }
+.font-body { font-family: 'Source Sans 3', sans-serif; }
+
+.pf-link, .pf-btn, .pf-icon-btn {
+  cursor: pointer;
+  transition: color 180ms ease, background-color 180ms ease, border-color 180ms ease, opacity 180ms ease, transform 120ms ease;
+}
+.pf-link:hover { color: var(--gold) !important; }
+.pf-link:active { transform: translateY(1px); }
+
+.pf-icon-btn:hover { opacity: 0.65; }
+.pf-icon-btn:active { transform: scale(0.92); }
+
+.pf-btn-primary:hover { background: var(--gold) !important; color: var(--bg) !important; }
+.pf-btn-primary:active { transform: translateY(1px) scale(0.99); }
+
+.pf-btn-outline:hover { background: var(--gold) !important; border-color: var(--gold) !important; color: var(--bg) !important; }
+.pf-btn-outline:active { transform: translateY(1px) scale(0.99); }
+
+.pf-link:focus-visible, .pf-btn:focus-visible, .pf-icon-btn:focus-visible, a:focus-visible, button:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .pf-link, .pf-btn, .pf-icon-btn, .pf-btn-primary, .pf-btn-outline { transition: none !important; }
+}
+
+.ledger-bg {
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 56px 56px;
+  -webkit-mask-image: linear-gradient(to bottom, black, transparent 85%);
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+  opacity: 0.5;
+}
+html.dark .ledger-bg { opacity: 0.25; }
+
+#nav-mobile { display: none; }
+#nav-mobile.open { display: flex; }
+</style>
+</head>
+
+<body class="min-h-screen">
+
+<!-- ===================== NAV ===================== -->
+<nav id="navbar" class="sticky top-0 z-40" style="border-bottom:1px solid transparent;">
+  <div class="max-w-5xl mx-auto px-6 sm:px-10 h-16 flex items-center justify-between">
+    <a href="#top" class="pf-link text-sm font-semibold tracking-tight font-display" style="color:var(--text);">N. Basnet</a>
+
+    <div class="hidden sm:flex items-center gap-8">
+      <a href="#about" class="pf-link text-[13px] tracking-wide font-mono" style="color:var(--text-muted);">Profile</a>
+      <a href="#experience" class="pf-link text-[13px] tracking-wide font-mono" style="color:var(--text-muted);">Experience</a>
+      <a href="#education" class="pf-link text-[13px] tracking-wide font-mono" style="color:var(--text-muted);">Education</a>
+      <a href="#skills" class="pf-link text-[13px] tracking-wide font-mono" style="color:var(--text-muted);">Skills</a>
+      <a href="#contact" class="pf-link text-[13px] tracking-wide font-mono" style="color:var(--text-muted);">Contact</a>
+      <a href="https://sites.google.com/view/nirjalportfolio/home" target="_blank" rel="noopener noreferrer"
+         class="pf-btn-outline flex items-center gap-1.5 text-[13px] tracking-wide px-3 py-1.5 font-mono"
+         style="color:var(--gold); border:1px solid var(--gold);">
+        Portfolio <i data-lucide="external-link" size="13"></i>
+      </a>
+      <button id="theme-toggle-desktop" aria-label="Toggle dark mode" class="pf-icon-btn p-2 -mr-2" style="color:var(--text-muted);">
+        <i data-lucide="moon" size="16"></i>
+      </button>
+    </div>
+
+    <div class="flex sm:hidden items-center gap-2">
+      <button id="theme-toggle-mobile" aria-label="Toggle dark mode" class="pf-icon-btn p-2" style="color:var(--text-muted);">
+        <i data-lucide="moon" size="16"></i>
+      </button>
+      <button id="menu-toggle" aria-label="Toggle menu" class="pf-icon-btn p-2" style="color:var(--text);">
+        <i data-lucide="menu" size="20"></i>
+      </button>
+    </div>
+  </div>
+
+  <div id="nav-mobile" class="sm:hidden px-6 pb-6 flex-col gap-4" style="background:var(--bg); border-bottom:1px solid var(--rule);">
+    <a href="#about" class="pf-link text-sm font-mono nav-mobile-link" style="color:var(--text-secondary);">Profile</a>
+    <a href="#experience" class="pf-link text-sm font-mono nav-mobile-link" style="color:var(--text-secondary);">Experience</a>
+    <a href="#education" class="pf-link text-sm font-mono nav-mobile-link" style="color:var(--text-secondary);">Education</a>
+    <a href="#skills" class="pf-link text-sm font-mono nav-mobile-link" style="color:var(--text-secondary);">Skills</a>
+    <a href="#contact" class="pf-link text-sm font-mono nav-mobile-link" style="color:var(--text-secondary);">Contact</a>
+    <a href="https://sites.google.com/view/nirjalportfolio/home" target="_blank" rel="noopener noreferrer"
+       class="pf-link flex items-center gap-1.5 text-sm font-mono nav-mobile-link" style="color:var(--gold);">
+      View Portfolio <i data-lucide="external-link" size="13"></i>
+    </a>
+  </div>
+</nav>
+
+<div id="top">
+
+<!-- ===================== HERO ===================== -->
+<header class="relative overflow-hidden">
+  <div aria-hidden="true" class="absolute inset-0 ledger-bg"></div>
+  <div class="relative max-w-5xl mx-auto px-6 sm:px-10 pt-28 pb-20">
+    <p class="text-[11px] tracking-[0.3em] uppercase mb-6 font-mono" style="color:var(--gold);">
+      Portfolio — Kathmandu, Koteshwor, Nepal
+    </p>
+    <h1 class="text-[2.6rem] sm:text-6xl leading-[1.02] font-semibold mb-5 font-display" style="color:var(--text);">
+      Nirjal Basnet
+    </h1>
+
+    <div class="mb-6 max-w-xl">
+      <div class="h-px w-full" style="background:var(--text);"></div>
+      <div class="h-px w-full mt-[3px]" style="background:var(--text);"></div>
+    </div>
+
+    <p class="text-lg sm:text-xl mb-10 font-body" style="color:var(--text-secondary);">
+      Creative Director &amp; Financial Analyst
+    </p>
+
+    <div class="flex flex-wrap gap-x-8 gap-y-3 text-sm font-mono" style="color:var(--text-muted);">
+      <a href="mailto:Nirjal.np@gmail.com" class="pf-link flex items-center gap-2 hover:underline underline-offset-4" style="color:inherit;">
+        <i data-lucide="mail" size="15"></i> Nirjal.np@gmail.com
+      </a>
+      <a href="tel:+977-9869264176" class="pf-link flex items-center gap-2 hover:underline underline-offset-4" style="color:inherit;">
+        <i data-lucide="phone" size="15"></i> +977-9869264176
+      </a>
+      <span class="flex items-center gap-2">
+        <i data-lucide="map-pin" size="15"></i> Kathmandu, Koteshwor, Nepal
+      </span>
+      <a href="https://sites.google.com/view/nirjalportfolio/home" target="_blank" rel="noopener noreferrer"
+         class="pf-link flex items-center gap-2 hover:underline underline-offset-4" style="color:inherit;">
+        <i data-lucide="external-link" size="15"></i> Portfolio
+      </a>
+    </div>
+  </div>
+</header>
+
+<!-- ===================== ABOUT ===================== -->
+<section id="about" class="max-w-5xl mx-auto px-6 sm:px-10 py-16">
+  <div class="flex items-center gap-3 mb-8">
+    <span class="text-[11px] tracking-[0.2em] uppercase font-mono" style="color:var(--gold);">01</span>
+    <span class="h-px flex-1" style="background:var(--rule);"></span>
+    <h2 class="text-sm tracking-[0.15em] uppercase font-medium font-mono" style="color:var(--text-muted);">Profile</h2>
+  </div>
+  <p class="text-xl sm:text-2xl leading-relaxed max-w-3xl font-display font-medium" style="color:var(--text);">
+    Founder of a digital marketing firm with six years of experience across branding, design, and promotion.
+    Backed by three years of CA studies and hands-on auditing and banking experience, I pair creative judgment
+    with financial discipline to guide strategic growth — from brand concept through to the numbers that prove it worked.
+  </p>
+</section>
+
+<!-- ===================== EXPERIENCE ===================== -->
+<section id="experience" class="max-w-5xl mx-auto px-6 sm:px-10 py-16">
+  <div class="flex items-center gap-3 mb-8">
+    <span class="text-[11px] tracking-[0.2em] uppercase font-mono" style="color:var(--gold);">02</span>
+    <span class="h-px flex-1" style="background:var(--rule);"></span>
+    <h2 class="text-sm tracking-[0.15em] uppercase font-medium font-mono" style="color:var(--text-muted);">Experience</h2>
+  </div>
+
+  <div class="relative">
+    <div class="absolute left-[5px] top-2 bottom-2 w-px" style="background:var(--rule);" aria-hidden="true"></div>
+    <div class="space-y-14">
+
+      <div class="relative pl-10">
+        <span class="absolute left-0 top-[6px] w-[11px] h-[11px] rounded-full border-2" style="border-color:var(--gold); background:var(--bg);" aria-hidden="true"></span>
+        <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 mb-3">
+          <h3 class="text-xl font-semibold font-display" style="color:var(--text);">Founder &amp; Creative Director</h3>
+          <span class="text-xs tracking-wide font-mono" style="color:var(--text-muted);">Jun 2020 — Aug 2025</span>
+        </div>
+        <p class="text-sm mb-4 font-mono" style="color:var(--gold);">Puspaka Nepal Pvt. Ltd.</p>
+        <ul class="space-y-2">
+          <li class="text-[15px] leading-relaxed pl-4 relative font-body" style="color:var(--text-secondary);">
+            <span class="absolute left-0 top-[0.55em] w-[5px] h-[5px]" style="background:var(--rule-strong);" aria-hidden="true"></span>
+            Founded and led a digital marketing firm specializing in branding, design, and promotional strategy.
+          </li>
+          <li class="text-[15px] leading-relaxed pl-4 relative font-body" style="color:var(--text-secondary);">
+            <span class="absolute left-0 top-[0.55em] w-[5px] h-[5px]" style="background:var(--rule-strong);" aria-hidden="true"></span>
+            Partnered with companies across diverse industries to strengthen brand visibility and market reach.
+          </li>
+          <li class="text-[15px] leading-relaxed pl-4 relative font-body" style="color:var(--text-secondary);">
+            <span class="absolute left-0 top-[0.55em] w-[5px] h-[5px]" style="background:var(--rule-strong);" aria-hidden="true"></span>
+            Built a complete product line and branding strategy for Amudi Foods Ltd., from concept through packaging and promotion.
+          </li>
+          <li class="text-[15px] leading-relaxed pl-4 relative font-body" style="color:var(--text-secondary);">
+            <span class="absolute left-0 top-[0.55em] w-[5px] h-[5px]" style="background:var(--rule-strong);" aria-hidden="true"></span>
+            Planned and ran Meta Ads and Google Ads campaigns that drove measurable engagement and conversion growth.
+          </li>
+          <li class="text-[15px] leading-relaxed pl-4 relative font-body" style="color:var(--text-secondary);">
+            <span class="absolute left-0 top-[0.55em] w-[5px] h-[5px]" style="background:var(--rule-strong);" aria-hidden="true"></span>
+            Produced 2D and 3D animated advertisements for digital and traditional media platforms.
+          </li>
+        </ul>
+      </div>
+
+      <div class="relative pl-10">
+        <span class="absolute left-0 top-[6px] w-[11px] h-[11px] rounded-full border-2" style="border-color:var(--gold); background:var(--bg);" aria-hidden="true"></span>
+        <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 mb-3">
+          <h3 class="text-xl font-semibold font-display" style="color:var(--text);">Auditor</h3>
+          <span class="text-xs tracking-wide font-mono" style="color:var(--text-muted);">Nov 2023 — Sep 2024</span>
+        </div>
+        <p class="text-sm mb-4 font-mono" style="color:var(--gold);">UHY Suvod Associates</p>
+        <ul class="space-y-2">
+          <li class="text-[15px] leading-relaxed pl-4 relative font-body" style="color:var(--text-secondary);">
+            <span class="absolute left-0 top-[0.55em] w-[5px] h-[5px]" style="background:var(--rule-strong);" aria-hidden="true"></span>
+            Conducted audits for Nepal Electricity Authority (NEA) Head Office, alongside multiple private and public companies.
+          </li>
+          <li class="text-[15px] leading-relaxed pl-4 relative font-body" style="color:var(--text-secondary);">
+            <span class="absolute left-0 top-[0.55em] w-[5px] h-[5px]" style="background:var(--rule-strong);" aria-hidden="true"></span>
+            Examined financial statements, internal controls, and compliance against regulatory standards.
+          </li>
+          <li class="text-[15px] leading-relaxed pl-4 relative font-body" style="color:var(--text-secondary);">
+            <span class="absolute left-0 top-[0.55em] w-[5px] h-[5px]" style="background:var(--rule-strong);" aria-hidden="true"></span>
+            Identified discrepancies and provided actionable recommendations to strengthen financial management.
+          </li>
+        </ul>
+      </div>
+
+      <div class="relative pl-10">
+        <span class="absolute left-0 top-[6px] w-[11px] h-[11px] rounded-full border-2" style="border-color:var(--gold); background:var(--bg);" aria-hidden="true"></span>
+        <div class="flex flex-wrap items-baseline justify-between gap-x-6 gap-y-1 mb-3">
+          <h3 class="text-xl font-semibold font-display" style="color:var(--text);">Intern, Loan Department</h3>
+          <span class="text-xs tracking-wide font-mono" style="color:var(--text-muted);">3 Months</span>
+        </div>
+        <p class="text-sm mb-4 font-mono" style="color:var(--gold);">Nepal Bank Limited</p>
+        <ul class="space-y-2">
+          <li class="text-[15px] leading-relaxed pl-4 relative font-body" style="color:var(--text-secondary);">
+            <span class="absolute left-0 top-[0.55em] w-[5px] h-[5px]" style="background:var(--rule-strong);" aria-hidden="true"></span>
+            Supported loan evaluation, credit assessment, and daily operations of the loan department.
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ===================== EDUCATION ===================== -->
+<section id="education" class="max-w-5xl mx-auto px-6 sm:px-10 py-16">
+  <div class="flex items-center gap-3 mb-8">
+    <span class="text-[11px] tracking-[0.2em] uppercase font-mono" style="color:var(--gold);">03</span>
+    <span class="h-px flex-1" style="background:var(--rule);"></span>
+    <h2 class="text-sm tracking-[0.15em] uppercase font-medium font-mono" style="color:var(--text-muted);">Education</h2>
+  </div>
+  <div class="grid sm:grid-cols-2 gap-px" style="background:var(--rule);">
+    <div class="p-6" style="background:var(--bg);">
+      <div class="flex items-start justify-between gap-4 mb-2">
+        <h3 class="text-lg font-semibold font-display" style="color:var(--text);">MBA</h3>
+        <span class="text-[11px] tracking-widest uppercase px-2 py-1 shrink-0 font-mono" style="color:var(--gold); border:1px solid var(--gold);">In Progress</span>
+      </div>
+      <p class="text-sm font-body" style="color:var(--text-muted);">Kathmandu University School of Management</p>
+    </div>
+    <div class="p-6" style="background:var(--bg);">
+      <div class="flex items-start justify-between gap-4 mb-2">
+        <h3 class="text-lg font-semibold font-display" style="color:var(--text);">BBS (Postgraduate)</h3>
+      </div>
+      <p class="text-sm font-body" style="color:var(--text-muted);">Tribhuvan University</p>
+    </div>
+    <div class="p-6" style="background:var(--bg);">
+      <div class="flex items-start justify-between gap-4 mb-2">
+        <h3 class="text-lg font-semibold font-display" style="color:var(--text);">+2 Management</h3>
+        <span class="text-[11px] tracking-widest uppercase px-2 py-1 shrink-0 font-mono" style="color:var(--gold); border:1px solid var(--gold);">A+</span>
+      </div>
+      <p class="text-sm font-body" style="color:var(--text-muted);">Global College of Management</p>
+    </div>
+    <div class="p-6" style="background:var(--bg);">
+      <div class="flex items-start justify-between gap-4 mb-2">
+        <h3 class="text-lg font-semibold font-display" style="color:var(--text);">SEE</h3>
+        <span class="text-[11px] tracking-widest uppercase px-2 py-1 shrink-0 font-mono" style="color:var(--gold); border:1px solid var(--gold);">A+</span>
+      </div>
+      <p class="text-sm font-body" style="color:var(--text-muted);">United School</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== SKILLS ===================== -->
+<section id="skills" class="max-w-5xl mx-auto px-6 sm:px-10 py-16">
+  <div class="flex items-center gap-3 mb-8">
+    <span class="text-[11px] tracking-[0.2em] uppercase font-mono" style="color:var(--gold);">04</span>
+    <span class="h-px flex-1" style="background:var(--rule);"></span>
+    <h2 class="text-sm tracking-[0.15em] uppercase font-medium font-mono" style="color:var(--text-muted);">Skills</h2>
+  </div>
+  <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-10">
+    <div>
+      <h3 class="text-xs tracking-[0.15em] uppercase mb-4 font-mono" style="color:var(--text-muted);">Strategy &amp; Leadership</h3>
+      <ul class="space-y-2.5">
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">Business Management</li>
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">Team Leadership</li>
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">Client Relations</li>
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">Networking Skills</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-xs tracking-[0.15em] uppercase mb-4 font-mono" style="color:var(--text-muted);">Marketing &amp; Analysis</h3>
+      <ul class="space-y-2.5">
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">Digital Marketing</li>
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">Traditional Marketing</li>
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">Branding Strategy</li>
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">Promotion Strategy</li>
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">Trend Identification</li>
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">Market Analysis</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-xs tracking-[0.15em] uppercase mb-4 font-mono" style="color:var(--text-muted);">Financial</h3>
+      <ul class="space-y-2.5">
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">Costing Auditing</li>
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">Financial Evaluation</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-xs tracking-[0.15em] uppercase mb-4 font-mono" style="color:var(--text-muted);">Creative Tools</h3>
+      <ul class="space-y-2.5">
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">Photoshop</li>
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">Illustrator</li>
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">After Effects</li>
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">Premiere Pro</li>
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">InDesign</li>
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">Blender 3D</li>
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">Procreate</li>
+      </ul>
+    </div>
+    <div>
+      <h3 class="text-xs tracking-[0.15em] uppercase mb-4 font-mono" style="color:var(--text-muted);">Business Software</h3>
+      <ul class="space-y-2.5">
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">Tally</li>
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">Excel</li>
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">Word</li>
+        <li class="text-[15px] font-body" style="color:var(--text-secondary);">PowerPoint</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FEATURED ENGAGEMENT ===================== -->
+<section id="engagement" class="max-w-5xl mx-auto px-6 sm:px-10 py-16">
+  <div class="flex items-center gap-3 mb-8">
+    <span class="text-[11px] tracking-[0.2em] uppercase font-mono" style="color:var(--gold);">05</span>
+    <span class="h-px flex-1" style="background:var(--rule);"></span>
+    <h2 class="text-sm tracking-[0.15em] uppercase font-medium font-mono" style="color:var(--text-muted);">Featured Engagement</h2>
+  </div>
+  <div class="p-8 sm:p-10" style="border:1px solid var(--rule); background:var(--surface);">
+    <p class="text-xs tracking-[0.15em] uppercase mb-3 font-mono" style="color:var(--gold);">Client — Amudi Foods Ltd.</p>
+    <h3 class="text-2xl font-semibold mb-4 font-display" style="color:var(--text);">Product line &amp; brand strategy, concept to shelf</h3>
+    <p class="text-[15px] leading-relaxed max-w-2xl font-body" style="color:var(--text-secondary);">
+      Developed a complete product line and branding strategy for Amudi Foods Ltd. — carrying the work from
+      initial concept through packaging design and go-to-market promotion.
+    </p>
+  </div>
+</section>
+
+<!-- ===================== CONTACT ===================== -->
+<section id="contact" class="max-w-5xl mx-auto px-6 sm:px-10 py-20">
+  <div class="flex items-center gap-3 mb-8">
+    <span class="text-[11px] tracking-[0.2em] uppercase font-mono" style="color:var(--gold);">06</span>
+    <span class="h-px flex-1" style="background:var(--rule);"></span>
+    <h2 class="text-sm tracking-[0.15em] uppercase font-medium font-mono" style="color:var(--text-muted);">Contact</h2>
+  </div>
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-8">
+    <div>
+      <h3 class="text-3xl sm:text-4xl font-semibold mb-4 max-w-md leading-tight font-display" style="color:var(--text);">
+        Open to conversations on brand, finance, and growth.
+      </h3>
+    </div>
+    <div class="flex flex-wrap gap-3 shrink-0 h-fit">
+      <a href="mailto:Nirjal.np@gmail.com" class="pf-btn-primary inline-flex items-center gap-2 px-6 py-3 text-sm font-mono"
+         style="background:var(--text); color:var(--bg);">
+        Email Nirjal <i data-lucide="arrow-up-right" size="16"></i>
+      </a>
+      <a href="https://sites.google.com/view/nirjalportfolio/home" target="_blank" rel="noopener noreferrer"
+         class="pf-btn-outline inline-flex items-center gap-2 px-6 py-3 text-sm font-mono"
+         style="color:var(--gold); border:1px solid var(--gold);">
+        View Portfolio <i data-lucide="external-link" size="16"></i>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- ===================== FOOTER ===================== -->
+<footer style="border-top:1px solid var(--rule);">
+  <div class="max-w-5xl mx-auto px-6 sm:px-10 py-8 flex flex-col sm:flex-row justify-between items-center gap-4">
+    <p class="text-xs font-mono" style="color:var(--text-muted);" id="footer-year"></p>
+    <div class="flex items-center gap-6">
+      <a href="https://sites.google.com/view/nirjalportfolio/home" target="_blank" rel="noopener noreferrer"
+         class="pf-link flex items-center gap-1.5 text-xs font-mono" style="color:var(--text-muted);">
+        sites.google.com/view/nirjalportfolio <i data-lucide="external-link" size="12"></i>
+      </a>
+      <span class="text-xs hidden sm:inline font-mono" style="color:var(--text-muted);">
+        Built for Investment Banking · Consulting · Asset Management
+      </span>
+    </div>
+  </div>
+</footer>
+
+</div>
+
+<script>
+  lucide.createIcons();
+
+  // Footer year
+  document.getElementById('footer-year').textContent = '© ' + new Date().getFullYear() + ' Nirjal Basnet';
+
+  // Theme toggle
+  function setTheme(dark) {
+    document.documentElement.classList.toggle('dark', dark);
+    const iconName = dark ? 'sun' : 'moon';
+    ['theme-toggle-desktop', 'theme-toggle-mobile'].forEach((id) => {
+      const btn = document.getElementById(id);
+      btn.innerHTML = '<i data-lucide="' + iconName + '" size="16"></i>';
+    });
+    lucide.createIcons();
+  }
+
+  let isDark = false;
+  document.getElementById('theme-toggle-desktop').addEventListener('click', () => {
+    isDark = !isDark;
+    setTheme(isDark);
+  });
+  document.getElementById('theme-toggle-mobile').addEventListener('click', () => {
+    isDark = !isDark;
+    setTheme(isDark);
+  });
+
+  // Mobile menu toggle
+  const navMobile = document.getElementById('nav-mobile');
+  const menuToggle = document.getElementById('menu-toggle');
+  let menuOpen = false;
+  menuToggle.addEventListener('click', () => {
+    menuOpen = !menuOpen;
+    navMobile.classList.toggle('open', menuOpen);
+    menuToggle.innerHTML = menuOpen
+      ? '<i data-lucide="x" size="20"></i>'
+      : '<i data-lucide="menu" size="20"></i>';
+    lucide.createIcons();
+  });
+  document.querySelectorAll('.nav-mobile-link').forEach((link) => {
+    link.addEventListener('click', () => {
+      menuOpen = false;
+      navMobile.classList.remove('open');
+      menuToggle.innerHTML = '<i data-lucide="menu" size="20"></i>';
+      lucide.createIcons();
+    });
+  });
+
+  // Sticky nav scroll shadow / background
+  const navbar = document.getElementById('navbar');
+  window.addEventListener('scroll', () => {
+    const scrolled = window.scrollY > 8;
+    navbar.style.background = scrolled ? 'var(--bg-translucent)' : 'transparent';
+    navbar.style.backdropFilter = scrolled ? 'blur(10px)' : 'none';
+    navbar.style.borderBottom = scrolled ? '1px solid var(--rule)' : '1px solid transparent';
+  });
+</script>
+
+</body>
+</html>
